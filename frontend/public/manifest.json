@@ -1,0 +1,30 @@
+{
+  "name": "Learnova — AI Study Assistant",
+  "short_name": "Learnova",
+  "description": "Upload PDFs, chat with your notes, generate quizzes and flashcards using local AI.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#f8f8fc",
+  "theme_color": "#6350f0",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "productivity"],
+  "shortcuts": [
+    { "name": "Upload PDF",   "url": "/documents", "description": "Upload a new study document" },
+    { "name": "New Chat",     "url": "/chat",       "description": "Start chatting with your notes" },
+    { "name": "Study Tools",  "url": "/study",      "description": "Generate quizzes and flashcards" }
+  ]
+}
