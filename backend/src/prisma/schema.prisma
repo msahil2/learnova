@@ -1,0 +1,141 @@
+// This is your Prisma schema file
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── USERS ────────────────────────────────────────────────────────────────────
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  refreshToken String?  @map("refresh_token")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  documents   Document[]
+  chats       Chat[]
+  quizzes     Quiz[]
+  quizResults QuizResult[]
+
+  @@map("users")
+}
+
+// ─── DOCUMENTS ────────────────────────────────────────────────────────────────
+model Document {
+  id             String         @id @default(uuid())
+  userId         String         @map("user_id")
+  title          String
+  originalName   String         @map("original_name")
+  s3Key          String         @unique @map("s3_key")
+  s3Url          String         @map("s3_url")
+  status         DocumentStatus @default(PROCESSING)
+  pageCount      Int?           @map("page_count")
+  wordCount      Int?           @map("word_count")
+  faissIndexPath String?        @map("faiss_index_path")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chats   Chat[]
+  quizzes Quiz[]
+
+  @@map("documents")
+}
+
+enum DocumentStatus {
+  PROCESSING
+  READY
+  FAILED
+}
+
+// ─── CHATS ────────────────────────────────────────────────────────────────────
+model Chat {
+  id         String   @id @default(uuid())
+  userId     String   @map("user_id")
+  documentId String   @map("document_id")
+  title      String   @default("New Chat")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  document Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@map("chats")
+}
+
+// ─── MESSAGES ─────────────────────────────────────────────────────────────────
+model Message {
+  id        String      @id @default(uuid())
+  chatId    String      @map("chat_id")
+  role      MessageRole
+  content   String      @db.Text
+  sources   Json?
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  chat Chat @relation(fields: [chatId], references: [id], onDelete: Cascade)
+
+  @@map("messages")
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+// ─── QUIZZES ──────────────────────────────────────────────────────────────────
+model Quiz {
+  id         String          @id @default(uuid())
+  userId     String          @map("user_id")
+  documentId String          @map("document_id")
+  type       QuizType
+  title      String
+  questions  Json
+  difficulty DifficultyLevel @default(MEDIUM)
+  createdAt  DateTime        @default(now()) @map("created_at")
+
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  document Document     @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  results  QuizResult[]
+
+  @@map("quizzes")
+}
+
+enum QuizType {
+  MCQ
+  FLASHCARD
+  TRUE_FALSE
+}
+
+enum DifficultyLevel {
+  EASY
+  MEDIUM
+  HARD
+}
+
+// ─── QUIZ RESULTS ─────────────────────────────────────────────────────────────
+model QuizResult {
+  id            String   @id @default(uuid())
+  quizId        String   @map("quiz_id")
+  userId        String   @map("user_id")
+  score         Int
+  total         Int
+  percentage    Float
+  answers       Json
+  timeTakenSecs Int?     @map("time_taken_secs")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  quiz Quiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("quiz_results")
+}
