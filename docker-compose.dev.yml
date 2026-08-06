@@ -1,0 +1,26 @@
+version: '3.9'
+
+# Development override — only spin up infrastructure services.
+# Run backend and frontend natively with hot reload.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: learnova_postgres_dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: learnova
+      POSTGRES_PASSWORD: learnova_secret
+      POSTGRES_DB: learnova_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U learnova']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_dev_data:
