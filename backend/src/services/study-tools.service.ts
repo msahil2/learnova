@@ -140,7 +140,7 @@ JSON:`;
     const quiz = await quizRepository.findById(dto.quizId);
     if (!quiz) throw new NotFoundError('Quiz');
 
-    const questions = quiz.questions as McqQuestion[];
+    const questions = quiz.questions as unknown as McqQuestion[];
     let score = 0;
 
     const gradedAnswers = questions.map((q, i) => {
