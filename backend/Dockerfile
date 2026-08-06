@@ -7,6 +7,8 @@ COPY package*.json ./
 RUN npm ci --frozen-lockfile
 
 COPY tsconfig.json ./
+# Copy prisma directory BEFORE generating the client
+COPY prisma/ ./prisma/
 COPY src/ ./src/
 
 RUN npm run prisma:generate
@@ -24,7 +26,7 @@ RUN npm ci --frozen-lockfile --omit=dev
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
-COPY --from=builder /app/src/prisma ./src/prisma
+COPY --from=builder /app/prisma ./prisma
 
 # Create FAISS index directory
 RUN mkdir -p /app/faiss_indexes
