@@ -2,7 +2,7 @@ import { Brain, Trophy, TrendingUp, Clock, BarChart2 } from 'lucide-react';
 import { useQuizResults, useQuizzes } from '@/hooks';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { PageSpinner, EmptyState, StatCard } from '@/components/ui/index';
-import { cn, formatDate, scoreBg, difficultyColor } from '@/utils';
+import { cn, formatDate, scoreBg } from '@/utils';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 

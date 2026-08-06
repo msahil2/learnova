@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Download, ExternalLink, ChevronLeft, ChevronRight, ZoomIn, ZoomOut, Loader2 } from 'lucide-react';
+import { X, Download, ExternalLink, ZoomIn, ZoomOut, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { documentsApi } from '@/services';
 import { getErrorMessage } from '@/utils';

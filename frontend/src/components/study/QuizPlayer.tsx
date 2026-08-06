@@ -51,7 +51,7 @@ export function QuizPlayer({ quiz, onFinish }: QuizPlayerProps) {
       {
         onSuccess: (data) => {
           setScore(data.score);
-          setGradedAnswers(data.gradedAnswers);
+          setGradedAnswers((data as unknown as { gradedAnswers: GradedAnswer[] }).gradedAnswers);
           setSubmitted(true);
           onFinish?.(data.score, data.total);
         },

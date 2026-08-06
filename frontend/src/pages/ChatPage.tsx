@@ -6,7 +6,7 @@ import { PageSpinner } from '@/components/ui/index';
 import { MessageBubble, TypingIndicator } from '@/components/chat/MessageBubble';
 import { ChatInput } from '@/components/chat/ChatInput';
 import { Message } from '@/types';
-import { cn } from '@/utils';
+
 
 export default function ChatPage() {
   const { chatId } = useParams<{ chatId: string }>();

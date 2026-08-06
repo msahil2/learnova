@@ -3,11 +3,6 @@ import { useAuthStore } from '@/store/auth.store';
 import { useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
-type SseEventType =
-  | 'document:processing'
-  | 'document:ready'
-  | 'document:failed'
-  | 'ping';
 
 interface SsePayload {
   documentId?: string;

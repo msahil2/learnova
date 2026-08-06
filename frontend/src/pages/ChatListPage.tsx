@@ -4,7 +4,7 @@ import { PageSpinner, EmptyState, Modal } from '@/components/ui/index';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Button } from '@/components/ui/Button';
 import { useCreateChat } from '@/hooks';
-import { cn, formatRelative } from '@/utils';
+import { formatRelative } from '@/utils';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Document } from '@/types';
