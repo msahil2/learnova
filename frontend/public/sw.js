@@ -61,11 +61,11 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => {
-          // Offline fallback: return cached index.html for navigation requests
-          if (request.destination === 'document') {
-            return caches.match('/index.html');
-          }
-        });
+  if (request.destination === 'document') {
+    return caches.match('/index.html').then((r) => r || Response.error());
+  }
+  return Response.error();
+})
     })
   );
 });

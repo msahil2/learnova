@@ -26,11 +26,17 @@ export function usePWA(): PWAState {
   useEffect(() => {
     // Register service worker
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker
-        .register('/sw.js')
-        .then((reg) => console.debug('[PWA] SW registered:', reg.scope))
-        .catch((err) => console.warn('[PWA] SW registration failed:', err));
-    }
+  if (import.meta.env.PROD) {
+    navigator.serviceWorker
+      .register('/sw.js')
+      .catch((err) => console.warn('[PWA] SW registration failed:', err));
+  } else {
+    // In dev, make sure no old worker is caching pages
+    navigator.serviceWorker
+      .getRegistrations()
+      .then((regs) => regs.forEach((r) => r.unregister()));
+  }
+}
 
     // Capture install prompt
     const onBeforeInstall = (e: Event) => {
